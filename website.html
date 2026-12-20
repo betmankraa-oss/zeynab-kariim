@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130c11">
+  <meta name="description" content="A little universe of memories, dreams, and forever for Clkarim and Zeynab.">
+  <title>Clkarim &amp; Zeynab — Our Forever Story</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #130c11;
+      --night-soft: #1d1118;
+      --wine: #3a1724;
+      --wine-light: #5a2433;
+      --rose: #e49aa4;
+      --rose-soft: #f1c4c0;
+      --gold: #d3ae7a;
+      --cream: #f8e9df;
+      --muted: #baa7a5;
+      --line: rgba(229, 194, 173, .17);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", "Helvetica Neue", sans-serif;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      isolation:isolate;
+      margin: 0;
+      background: var(--night);
+      color: var(--cream);
+      font: 16px/1.7 var(--sans);
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(116, 40, 61, .23), transparent 34rem),
+        radial-gradient(ellipse at 91% 47%, rgba(139, 90, 72, .12), transparent 34rem);
+      content: "";
+      pointer-events: none;
+    }
+    main { position:relative; z-index:2; }
+    .footer { position:relative; z-index:2; }
+    .petal-field { position:fixed; z-index:1; inset:0; overflow:hidden; pointer-events:none; opacity:.34; }
+    .petal { position:absolute; top:-35px; left:var(--x); color:var(--rose); font-size:var(--size); animation:petal-fall var(--duration) linear var(--delay) infinite; }
+    @keyframes petal-fall { to { transform:translate3d(var(--drift),110vh,0) rotate(650deg); opacity:.08; } }
+    img, video { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 3px;
+    }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .gate-pass {
+      position: fixed;
+      z-index: 180;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(128, 54, 78, .34), transparent 28rem),
+        radial-gradient(circle at 82% 78%, rgba(182, 123, 94, .16), transparent 30rem),
+        #10090d;
+      transition: opacity .65s ease, visibility .65s ease, transform .65s ease;
+    }
+    .gate-pass.is-open {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.025);
+      pointer-events: none;
+    }
+    .gate-pass::before,
+    .gate-pass::after {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(225, 183, 149, .10);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .gate-pass::before { left: -260px; top: -190px; box-shadow: 0 0 0 38px rgba(225,183,149,.018), 0 0 0 82px rgba(225,183,149,.012); }
+    .gate-pass::after { right: -230px; bottom: -250px; box-shadow: 0 0 0 38px rgba(225,183,149,.018), 0 0 0 82px rgba(225,183,149,.012); }
+    .gate-ticket {
+      position: relative;
+      width: min(780px, 100%);
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border: 1px solid rgba(239, 211, 188, .28);
+      border-radius: 18px;
+      background: rgba(31, 17, 24, .92);
+      box-shadow: 0 34px 100px rgba(0, 0, 0, .48), inset 0 0 45px rgba(255,255,255,.018);
+      backdrop-filter: blur(18px);
+      animation: gate-arrive .8s cubic-bezier(.2,.75,.2,1) both;
+    }
+    @keyframes gate-arrive {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gate-aside {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: 17px 0 0 17px;
+      background:
+        linear-gradient(160deg, rgba(42, 17, 28, .18), rgba(20, 10, 16, .82)),
+        url("assets/photos/IMG_6166.JPG") center 32% / cover;
+      text-align: center;
+    }
+    .gate-aside::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(16,9,13,.10), rgba(16,9,13,.86));
+      content: "";
+    }
+    .gate-monogram {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: 30px;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 238, 219, .48);
+      border-radius: 50%;
+      color: var(--cream);
+      font: 400 35px var(--serif);
+      transform: translateX(-50%);
+      text-shadow: 0 2px 12px rgba(0,0,0,.7);
+    }
+    .gate-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px clamp(30px, 5vw, 56px);
+    }
+    .gate-kicker {
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .gate-content h2 {
+      margin: 15px 0 10px;
+      color: var(--cream);
+      font: 400 clamp(43px, 7vw, 64px)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+    .gate-content h2 em { color: var(--rose); font-weight: 400; }
+    .gate-copy {
+      max-width: 390px;
+      margin: 0 0 25px;
+      color: #d1bab3;
+      font: italic 16px/1.75 var(--serif);
+    }
+    .gate-meta {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .gate-meta::before {
+      width: 31px;
+      height: 1px;
+      background: var(--rose);
+      content: "";
+    }
+    .gate-enter { align-self: flex-start; min-width: 190px; }
+    .gate-heart {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      color: rgba(228,154,164,.70);
+      font-size: 18px;
+      animation: bob 3.4s ease-in-out infinite;
+    }
+    @media (max-width:650px) {
+      .gate-pass { padding: 14px; }
+      .gate-ticket { min-height: 520px; grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+      .gate-aside { border-radius: 17px 17px 0 0; background-position: center 28%; }
+      .gate-monogram { bottom: 18px; width: 76px; height: 76px; font-size: 29px; }
+      .gate-content { padding: 30px 24px 34px; }
+      .gate-content h2 { font-size: 48px; }
+      .gate-copy { margin-bottom: 18px; }
+    }
+    .topbar {
+      position: sticky; z-index: 20; top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(19, 12, 17, .86);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--cream); font: 21px/1 var(--serif); text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--rose); }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 29px); }
+    .nav-links a, .logout-button {
+      color: var(--muted); font-size: 10px; letter-spacing: .13em; text-decoration: none; text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .logout-button:hover { color: var(--rose-soft); }
+    .logout-form { margin: 0; }
+    .logout-button { border: 0; background: none; cursor: pointer; }
+    .hero {
+      position: relative; min-height: 690px; display: grid; align-items: center;
+      padding-block: 74px 95px; overflow: hidden;
+    }
+    .hero::after {
+      position: absolute; z-index: -1; width: min(58vw, 680px); aspect-ratio: 1; right: 2%; top: 50%;
+      border: 1px solid rgba(216, 171, 130, .13); border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(216,171,130,.025), 0 0 0 88px rgba(216,171,130,.02);
+      content: ""; transform: translateY(-50%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr .88fr; align-items: center; gap: clamp(40px, 8vw, 105px); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--gold);
+      font-size: 10px; font-weight: 650; letter-spacing: .23em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 27px; height: 1px; background: var(--rose); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 22px 0 22px; font: 400 clamp(58px, 8vw, 100px)/.93 var(--serif); letter-spacing: -.06em; }
+    h1 .amp { color: var(--rose); font-style: italic; }
+    .hero-copy { max-width: 500px; color: #d5c1bb; font: 20px/1.8 var(--serif); }
+    .hero-copy strong { color: var(--rose-soft); font-weight: 400; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 21px; border: 1px solid var(--rose); border-radius: 999px;
+      background: linear-gradient(110deg, #a6475e, #733248); color: #fff5ed; cursor: pointer;
+      font-size: 11px; font-weight: 650; letter-spacing: .08em; text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: 0 5px 22px rgba(140, 45, 70, .2);
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 9px 28px rgba(190, 83, 107, .3); }
+    .button-quiet { background: transparent; border-color: var(--line); color: var(--rose-soft); box-shadow: none; }
+    .hero-note { display: block; margin-top: 22px; color: #a88d8a; font: italic 14px var(--serif); }
+    .hero-art { position: relative; width: min(100%, 430px); margin-inline: auto; animation: appear .9s ease both; }
+    .hero-frame {
+      overflow: hidden; aspect-ratio: .79; padding: 10px; border: 1px solid rgba(239,208,184,.46);
+      border-radius: 220px 220px 16px 16px; background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow), 0 0 50px rgba(185, 90, 100, .12); transform: rotate(1deg);
+    }
+    .hero-frame img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center 38%; }
+    .photo-caption {
+      position: absolute; right: -25px; bottom: 36px; width: 192px; padding: 15px 19px;
+      border: 1px solid rgba(255,255,255,.17); border-radius: 4px 18px 18px 18px;
+      background: rgba(40,22,28,.94); color: #d4c1ba; box-shadow: var(--shadow);
+      font: italic 14px/1.5 var(--serif); transform: rotate(-3deg);
+    }
+    .photo-caption strong { display: block; color: var(--gold); font: 600 10px var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+    .float-heart { position: absolute; color: var(--rose); filter: drop-shadow(0 0 13px rgba(227,139,157,.55)); animation: bob 4s ease-in-out infinite; }
+    .heart-one { top: 13%; left: -12%; font-size: 30px; }
+    .heart-two { right: -13%; top: 18%; color: var(--gold); font-size: 19px; animation-delay: -1.6s; }
+    .sparkle { position: absolute; color: var(--gold); animation: twinkle 2.7s ease-in-out infinite alternate; }
+    .sparkle-one { left: -10%; top: 52%; }.sparkle-two { right: -8%; bottom: 19%; animation-delay: -1s; }
+    @keyframes bob { 50% { transform: translateY(-11px) rotate(7deg); } }
+    @keyframes twinkle { to { opacity: .35; transform: scale(.7); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .intro-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
+    .intro-inner { min-height: 90px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #ddc9c0; text-align: center; font: italic clamp(15px, 2vw, 20px) var(--serif); }
+    .intro-inner span { color: var(--rose); }
+    section { scroll-margin-top: 90px; }
+    .section { padding-block: 100px; }
+    .section-heading { max-width: 690px; margin-bottom: 38px; }
+    .section-heading h2, .story-title h2, .film-copy h2 {
+      margin: 14px 0; color: var(--cream); font: 400 clamp(38px, 5vw, 59px)/1.08 var(--serif); letter-spacing: -.045em;
+    }
+    .section-heading p, .story-title p, .film-copy p { max-width: 600px; margin-bottom: 0; color: var(--muted); }
+    .center { margin-inline: auto; text-align: center; }
+    .center .eyebrow { justify-content: center; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; gap: 27px 22px; }
+    .memory-card { grid-column: span 4; min-width: 0; }
+    .memory-card:nth-child(3n+2) { margin-top: 34px; }
+    .memory-photo {
+      width: 100%; overflow: hidden; aspect-ratio: .86; padding: 9px; border: 1px solid rgba(244,220,201,.24);
+      background: rgba(255,255,255,.055); box-shadow: 0 15px 35px rgba(0,0,0,.2); cursor: zoom-in;
+      transform: rotate(-1deg); transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .memory-card:nth-child(even) .memory-photo { transform: rotate(1.2deg); }
+    .memory-photo:hover { transform: translateY(-5px) rotate(0); box-shadow: var(--shadow); }
+    .memory-photo img, .memory-photo video { width: 100%; height: 100%; object-fit: cover; }
+    .memory-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 13px 5px 0; }
+    .memory-meta h3 { margin: 0; color: var(--rose-soft); font: 21px var(--serif); }
+    .memory-meta span { color: var(--gold); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .memory-note { margin: 5px 5px 0; color: var(--muted); font: italic 14px var(--serif); }
+    .memory-actions { display:flex; flex-wrap:wrap; gap:7px; padding:8px 5px 0; }
+    .memory-actions .small-btn { min-height:34px; padding-inline:12px; }
+    .favorite-toggle { color:var(--rose-soft); }
+    .favorite-toggle.is-favorite { border-color:rgba(228,154,164,.58); background:rgba(116,40,61,.25); }
+    .film-section { padding-block: 86px; border-block: 1px solid var(--line); background: rgba(72,29,44,.25); }
+    .film-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(35px, 8vw, 95px); }
+    .film-copy h2 { font-size: clamp(39px, 5vw, 58px); }
+    .film-aside { margin-top: 24px; padding-left: 16px; border-left: 1px solid var(--gold); color: var(--rose-soft); font: italic 15px/1.8 var(--serif); }
+    .film-frame { overflow: hidden; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.04); box-shadow: var(--shadow); }
+    .film-frame video { width: 100%; max-height: 500px; aspect-ratio: 4/3; border-radius: 4px; background: #080608; object-fit: contain; }
+    .film-caption { display: flex; justify-content: space-between; gap: 15px; padding: 12px 4px 1px; color: var(--muted); font: italic 13px var(--serif); }
+    .film-caption a { color: var(--rose-soft); font: 11px var(--sans); text-underline-offset: 3px; }
+    .story-section { padding-block: 100px; }
+    .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(38px, 8vw, 100px); align-items: start; }
+    .story-title h2 { max-width: 450px; }
+    .letter-card {
+      position: relative; padding: clamp(26px, 4vw, 43px); border: 1px solid rgba(228,154,164,.22);
+      border-radius: 3px 27px 3px 27px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(96,34,52,.16));
+      box-shadow: 0 17px 48px rgba(0,0,0,.2);
+    }
+    .letter-card::before { position: absolute; inset: 10px; border: 1px solid rgba(211,174,122,.1); border-radius: inherit; content: ""; pointer-events: none; }
+    .letter-mark { margin-bottom: 4px; color: var(--gold); font: 40px var(--serif); }
+    .letter-card p { margin: 0 0 14px; color: #e0cfca; font: 16px/1.95 var(--serif); }
+    .letter-card .letter-sign { margin-top: 20px; color: var(--rose-soft); font-style: italic; }
+    .envelope-button { display: block; margin: 22px auto 0; }
+    .letter-full { display: none; white-space: pre-line; }
+    .letter-full.open { display: block; animation: appear .6s ease both; }
+    .universe-section { padding-block: 15px 90px; }
+    .universe-card {
+      position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: 360px; place-items: center;
+      padding: clamp(34px, 7vw, 70px); border: 1px solid rgba(255,255,255,.14); border-radius: 20px;
+      background: radial-gradient(ellipse at 50% 110%, rgba(126,55,91,.58), transparent 54%), radial-gradient(ellipse at 80% 8%, rgba(117,69,77,.27), transparent 40%), #1a111a;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .universe-card::before { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(1px 1px at 10% 18%,#fff 98%,transparent), radial-gradient(1px 1px at 29% 72%,#f8dfc7 98%,transparent), radial-gradient(1px 1px at 74% 44%,#fff 98%,transparent), radial-gradient(1px 1px at 91% 81%,#fff 98%,transparent); background-size: 180px 150px,230px 190px,200px 170px,260px 210px; opacity:.5; content:""; }
+    .universe-content { width: min(100%, 700px); }
+    .universe-prelude { color: #e3c5ca; font: italic 19px var(--serif); }
+    .universe-message { color: #f7e9e3; font: 17px/1.9 var(--serif); }
+    .universe-message[hidden] { display: none; }
+    .universe-sign { display: block; margin-top: 16px; color: var(--rose-soft); font-style: italic; }
+    .universe-toggle { border: 1px solid rgba(247,223,202,.65); background: rgba(50,27,37,.55); color: var(--cream); }
+    .universe-stars { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .universe-star { position: absolute; top: var(--y); left: var(--x); color: #fff0b8; opacity: 0; font-size: var(--size); filter: drop-shadow(0 0 8px #ffe3ab); }
+    .universe-card.is-open .universe-star { animation: star-awaken .7s ease-out var(--delay) both, star-twinkle 2.8s ease-in-out calc(var(--delay) + .7s) infinite alternate; }
+    @keyframes star-awaken { to { opacity: .95; transform: scale(1); } }
+    @keyframes star-twinkle { to { opacity: .55; transform: scale(.8); } }
+    .countdown { padding-block: 63px; border-block: 1px solid rgba(243,212,190,.12); background: linear-gradient(110deg, #371623, #511e31 50%, #321521); text-align: center; }
+    .countdown .eyebrow { justify-content: center; color: var(--rose-soft); }
+    .countdown h2 { margin: 12px 0 26px; font: 400 clamp(32px, 4vw, 46px) var(--serif); }
+    .countdown-grid { display: flex; justify-content: center; gap: clamp(22px, 7vw, 80px); }
+    .count-unit strong { display: block; color: var(--cream); font: 400 clamp(34px, 5vw, 54px)/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+    .count-unit span { color: #dabbb9; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .count-caption { margin: 18px 0 0; color: #d6bdb5; font: italic 14px var(--serif); }
+    .celebration { display:none; max-width:760px; margin:30px auto 0; padding:24px; border:1px solid rgba(243,212,190,.25); border-radius:15px; background:rgba(20,9,15,.28); animation:appear .8s ease both; }
+    .anniversary .celebration { display:block; }
+    .cake { margin:0 0 10px; font-size:42px; filter:drop-shadow(0 0 18px rgba(238,188,119,.42)); }
+    .celebration p { margin:0 0 15px; color:var(--cream); font:italic 18px/1.7 var(--serif); }
+    .celebration video { width:min(100%,520px); max-height:320px; margin:0 auto 15px; border-radius:8px; background:#0b0709; }
+    .footer { padding-block: 34px; color: var(--muted); text-align: center; font: italic 14px var(--serif); }
+    .footer p { margin: 0; }.footer span { color: var(--rose); }
+    dialog { width: min(900px, calc(100% - 30px)); max-width: none; max-height: 90vh; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #1b1118; color: var(--cream); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(8,5,8,.88); backdrop-filter: blur(5px); }
+    .lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 0 3px 11px; }
+    .lightbox-top p { margin: 0; color: var(--rose-soft); font: 18px var(--serif); }
+    .lightbox-controls { display: flex; gap: 7px; }
+    .icon-button { width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--cream); cursor: pointer; }
+    .icon-button:hover { background: var(--wine); }
+    .lightbox-image { width: 100%; max-height: calc(90vh - 105px); object-fit: contain; background: #0c080b; }
+    .more-card { margin-top: 25px; padding: 26px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .more-card h3 { color: var(--rose-soft); font: 25px var(--serif); }
+    .split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .timeline { position: relative; display: grid; gap: 14px; }
+    .timeline::before { position: absolute; top: 12px; bottom: 12px; left: 10px; width: 1px; background: var(--wine-light); content: ""; }
+    .timeline-item { position: relative; padding: 4px 0 8px 36px; }
+    .timeline-item::before { position: absolute; top: 12px; left: 5px; width: 11px; height: 11px; border: 2px solid var(--rose); border-radius: 50%; background: var(--night); content: ""; }
+    .timeline-item button { width: 100%; padding: 15px 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); color: var(--cream); cursor: pointer; text-align: left; }
+    .timeline-item button:hover { border-color: rgba(228,154,164,.5); }
+    .timeline-date { display: block; color: var(--gold); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .timeline-title { display: block; margin-top: 3px; color: var(--rose-soft); font: 21px var(--serif); }
+    .timeline-story { display: none; margin: 8px 0 0; color: var(--muted); font: 14px/1.7 var(--serif); white-space: pre-line; }
+    .timeline-item.expanded .timeline-story { display: block; animation: appear .35s ease both; }
+    .small-btn { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--rose-soft); cursor: pointer; font-size: 11px; }
+    .small-btn:hover { border-color: var(--rose); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field, textarea, select { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; background: #160e14; color: var(--cream); }
+    textarea { min-height: 100px; resize: vertical; }
+    .field-label { display: block; margin: 12px 0 5px; color: var(--muted); font-size: 11px; }
+    .form-actions { display: flex; gap: 10px; margin-top: 13px; }
+    .map-scene {
+      position: relative; overflow: hidden; min-height: 280px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 15px;
+      background: radial-gradient(ellipse at 30% 43%, rgba(111,72,76,.19), transparent 24%), radial-gradient(ellipse at 75% 58%, rgba(116,72,78,.19), transparent 25%), linear-gradient(150deg,#1d2027,#10161a 55%,#21151b);
+    }
+    .world-map { position:absolute; inset:0; width:100%; height:100%; }
+    .world-map .land { fill:rgba(222,183,153,.15); stroke:rgba(229,194,173,.22); stroke-width:1.5; }
+    .world-map .route { fill:none; stroke:rgba(239,147,170,.82); stroke-width:2.4; stroke-dasharray:7 8; animation:route-flow 9s linear infinite; }
+    @keyframes route-flow { to { stroke-dashoffset:-120; } }
+    .map-pin { position:absolute; top:43%; color:var(--rose); font-size:27px; filter:drop-shadow(0 0 12px rgba(239,112,150,.7)); }
+    .pin-left { left:18%; }.pin-right { right:18%; color:var(--gold); }
+    .map-label { position:absolute; top:55%; color:var(--cream); font:italic 13px var(--serif); text-shadow:0 2px 6px #101014; }
+    .label-left { left:12%; }.label-right { right:12%; }
+    .map-message { margin: 17px 0; color: var(--rose-soft); text-align: center; font: italic 18px var(--serif); }
+    .reunion { display:flex; justify-content:center; align-items:center; gap:20px; padding:15px; font-size:31px; }
+    .reunion span { display:inline-block; transition:transform 1.4s cubic-bezier(.2,.8,.2,1); }
+    .reunion.run span:first-child { transform:translateX(21px) scale(1.1); }
+    .reunion.run span:last-child { transform:translateX(-21px) scale(1.1); }
+    .reunion.hug span { transform:translateX(0) scale(1.22); }
+    .reason-wrap { text-align:center; }
+    .reason-card {
+      width: min(100%, 360px); min-height: 270px; margin: 14px auto 20px; display:grid; place-items:center;
+      padding: 60px 53px 70px; background:radial-gradient(ellipse at 50% 30%,rgba(131,44,67,.78),rgba(40,18,29,.96));
+      clip-path:polygon(50% 96%,3% 53%,0 37%,4% 22%,14% 12%,27% 12%,39% 20%,50% 32%,61% 20%,73% 12%,86% 12%,96% 22%,100% 37%,97% 53%);
+      color:var(--cream); filter:drop-shadow(0 0 24px rgba(161,54,78,.3)); font:italic 19px/1.7 var(--serif);
+    }
+    .reason-count { color:var(--gold); font-size:11px; letter-spacing:.12em; }
+    .reason-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; }
+    .gift-grid,.letter-grid,.dream-grid,.games-grid,.surprise-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .gift-card,.open-card,.dream-card,.game-card {
+      min-height:155px; padding:20px 17px; border:1px solid var(--line); border-radius:12px;
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(94,35,52,.13)); text-align:center;
+    }
+    .gift-card button,.open-card button { border:0; background:none; color:var(--cream); cursor:pointer; }
+    .gift-icon { display:block; margin-bottom:9px; color:var(--gold); font-size:36px; filter:drop-shadow(0 0 12px rgba(211,174,122,.3)); }
+    .gift-card h3,.open-card h3,.dream-card h3,.game-card h3 { margin:6px 0; color:var(--rose-soft); font:20px var(--serif); }
+    .gift-reveal { display:none; margin:10px 0 0; color:#dfcfca; font:14px/1.7 var(--serif); }
+    .gift-card.open .gift-reveal { display:block; animation:appear .5s ease both; }
+    .gift-card.open .gift-icon { animation: bob .6s ease 2; }
+    .gift-reveal img,.gift-reveal video { width:100%; max-height:220px; margin:10px auto 15px; border-radius:8px; object-fit:cover; background:#0c080b; }
+    .gift-edit { margin-top:12px; }
+    .open-card p,.dream-card p,.game-card p { margin:0; color:var(--muted); font:14px/1.7 var(--serif); }
+    .dream-card { min-height:130px; }
+    .dream-icon { color:var(--gold); font-size:23px; }
+    .game-controls { display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-top:12px; }
+    .game-result { min-height:26px; margin:12px 0 0; color:var(--rose-soft); font:italic 15px var(--serif); }
+    .matching-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:12px; }
+    .match-card { position:relative; overflow:hidden; min-width:0; aspect-ratio:.83; border:1px solid var(--line); border-radius:7px; background:#27151e; color:var(--rose); cursor:pointer; font-size:23px; }
+    .match-card img { width:100%; height:100%; object-fit:cover; visibility:hidden; }
+    .match-card::after { position:absolute; inset:0; display:grid; place-items:center; content:"♥"; background:linear-gradient(145deg,#462031,#27151e); }
+    .match-card.is-flipped img,.match-card.is-matched img { visibility:visible; }
+    .match-card.is-flipped::after,.match-card.is-matched::after { content:none; }
+    .guess-photo { width:100%; height:105px; margin:10px auto; border-radius:8px; object-fit:cover; filter:blur(7px); transition:filter .35s ease; }
+    .game-card.revealed .guess-photo { filter:none; }
+    .catch-area { position:relative; overflow:hidden; height:145px; margin-top:10px; border:1px dashed var(--line); border-radius:10px; background:rgba(0,0,0,.15); }
+    .catch-heart { position:absolute; top:-30px; color:var(--rose); border:0; background:none; cursor:pointer; font-size:25px; animation:fall 3.2s linear forwards; }
+    @keyframes fall { to { transform:translateY(190px) rotate(35deg); opacity:.5; } }
+    .interaction-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .toast { position:fixed; z-index:40; right:18px; bottom:18px; max-width:min(360px,calc(100% - 36px)); padding:12px 17px; border:1px solid var(--line); border-radius:12px; background:#27151e; color:var(--cream); box-shadow:var(--shadow); animation:appear .25s ease both; }
+    .toast[hidden] { display:none; }
+    .toast.flash { animation:pulse .5s ease infinite alternate; }
+    @keyframes pulse { to { transform:scale(1.07); box-shadow:0 0 38px rgba(241,125,155,.7); } }
+    .page-loader { position:fixed; z-index:100; inset:0; display:grid; place-content:center; gap:9px; background:#10090e; color:var(--rose-soft); text-align:center; transition:opacity .55s ease, visibility .55s ease; }
+    .page-loader.loaded { opacity:0; visibility:hidden; pointer-events:none; }
+    .loader-heart { color:var(--rose); font-size:42px; filter:drop-shadow(0 0 20px rgba(231,104,144,.65)); animation:heartbeat 1.2s ease-in-out infinite; }
+    .loader-caption { color:var(--gold); font:italic 14px var(--serif); letter-spacing:.08em; }
+    .upload-zone { display:flex; flex-wrap:wrap; align-items:center; gap:13px; margin-top:18px; }
+    .upload-input { position:absolute; width:1px; height:1px; opacity:0; }
+    .upload-label { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 15px; border:1px solid var(--line); border-radius:999px; color:var(--rose-soft); cursor:pointer; font-size:11px; }
+    .upload-label:hover { border-color:var(--rose); }
+    .hidden-audio { display:none; }
+    .music-bar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:15px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025); }
+    .music-name { flex:1; min-width:130px; color:var(--rose-soft); font:italic 15px var(--serif); }
+    .visualizer { display:flex; align-items:center; gap:3px; height:23px; color:var(--rose); }
+    .visualizer span { width:3px; height:6px; border-radius:3px; background:currentColor; }
+    .visualizer.playing span { animation: sound-wave .55s ease-in-out infinite alternate; }
+    .visualizer.playing span:nth-child(2n) { animation-delay:-.22s; }
+    .visualizer.playing span:nth-child(3n) { animation-delay:-.4s; }
+    @keyframes sound-wave { to { height:21px; } }
+    input[type="range"] { accent-color:var(--rose); max-width:130px; }
+    .finale { position:relative; overflow:hidden; padding:110px 20px 125px; background:radial-gradient(ellipse at 50% 70%,rgba(113,28,54,.43),transparent 58%),#0c080c; text-align:center; }
+    .final-heart { display:block; margin:0 auto 18px; color:var(--rose); font-size:54px; filter:drop-shadow(0 0 20px rgba(231,104,144,.55)); animation:heartbeat 1.7s ease-in-out infinite; }
+    @keyframes heartbeat { 50% { transform:scale(1.17); } }
+    .finale h2 { color:var(--gold); font:italic clamp(38px,6vw,65px) var(--serif); }
+    .finale-copy { max-width:650px; margin:20px auto; color:#eadbd5; font:18px/2 var(--serif); white-space:pre-line; }
+    .final-sign { color:var(--rose-soft); font:italic 13px var(--sans); letter-spacing:.19em; }
+    .firework { position:fixed; z-index:60; top:50%; left:50%; width:7px; height:7px; border-radius:50%; pointer-events:none; animation:burst 1s ease-out forwards; }
+    @keyframes burst { to { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.2); } }
+    @media (max-width:850px) {
+      .nav { flex-wrap:wrap; padding-block:12px; }
+      .nav-links { order:3; width:100%; overflow-x:auto; justify-content:flex-start; padding:4px 0; }
+      .nav-links a { flex:none; }
+      .hero-grid { grid-template-columns:1fr .8fr; gap:35px; }
+      .hero { min-height:600px; }
+      .photo-caption { right:-15px; }
+    }
+    @media (max-width:650px) {
+      .wrap { width:calc(100% - 32px); }
+      .hero { min-height:0; padding-block:60px 70px; }
+      .hero-grid,.film-grid,.story-grid { grid-template-columns:1fr; }
+      .hero-art { width:min(76%,340px); }
+      .hero-copy { font-size:17px; }
+      .hero-frame { aspect-ratio:.86; }
+      .photo-caption { right:-22px; }
+      .section { padding-block:75px; }
+      .gallery-grid { gap:22px 13px; }
+      .memory-card { grid-column:span 6; }
+      .memory-card:nth-child(3n+2) { margin-top:20px; }
+      .memory-meta { display:block; }
+      .memory-meta h3 { font-size:18px; }
+      .memory-meta span { display:block; margin-top:3px; }
+      .film-section { padding-block:70px; }
+      .film-grid,.story-grid { gap:30px; }
+      .split-grid { grid-template-columns:1fr; }
+      .gift-grid,.letter-grid,.dream-grid,.games-grid,.surprise-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .countdown-grid { gap:19px; }
+      .count-unit span { font-size:8px; }
+    }
+    @media (max-width:420px) {
+      .wrap { width:calc(100% - 28px); }
+      h1 { font-size:59px; }
+      .memory-card { grid-column:span 12; }
+      .memory-card:nth-child(3n+2) { margin-top:0; }
+      .memory-photo { aspect-ratio:.94; }
+      .countdown-grid { gap:13px; }
+      .count-unit strong { font-size:32px; }
+      .film-caption { flex-direction:column; }
+      .gift-grid,.letter-grid,.dream-grid,.games-grid,.surprise-grid { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="petal-field" id="petal-field" aria-hidden="true"></div>
+  <div class="page-loader" id="page-loader" role="status"><span class="loader-heart" aria-hidden="true">♥</span><span class="loader-caption">A little universe, just for you…</span></div>
+  <div class="gate-pass" id="gate-pass" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-ticket">
+      <div class="gate-aside" aria-hidden="true"><div class="gate-monogram">C <span style="color:var(--rose)">♥</span> Z</div></div>
+      <div class="gate-content">
+        <span class="gate-kicker">Private entry · Pass for two</span>
+        <h2 id="gate-title">Clkarim <em>&amp;</em><br>Zeynab</h2>
+        <p class="gate-copy">This little universe exists for the moments, memories, and endless tomorrows that belong to us.</p>
+        <div class="gate-meta">Admitted · December 21 · Forever</div>
+        <button class="button gate-enter" id="gate-enter" type="button">Enter our forever <span aria-hidden="true">→</span></button>
+        <span class="gate-heart" aria-hidden="true">♥</span>
+      </div>
+    </div>
+  </div>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Clkarim <span>&amp;</span> Zeynab</a>
+      <div class="nav-links">
+        <a href="#memories">Memories</a><a href="#favorites">Favorites</a><a href="#timeline">Our story</a><a href="#letter">Love letter</a>
+        <a href="#reasons">Reasons</a><a href="#surprises">Little surprises</a><a href="#anniversary">December 21</a>
+      </div>
+      <button class="logout-button" id="lock-world" type="button">Lock our world</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">A little universe made for you</span>
+          <h1>Our Love<br><span class="amp">Story</span></h1>
+          <p class="hero-copy">Somewhere between a thousand ordinary days, I found someone who made every moment extraordinary. <strong>That someone is YOU.</strong></p>
+          <div class="actions">
+            <a class="button" href="#memories">Explore our love story <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#letter">A letter for you <span aria-hidden="true">♡</span></a>
+          </div>
+          <span class="hero-note">CLKarim <span aria-hidden="true">♥</span> ZEYNAB · December 21, and every day after.</span>
+        </div>
+        <div class="hero-art">
+          <span class="float-heart heart-one" aria-hidden="true">♥</span><span class="float-heart heart-two" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-one" aria-hidden="true">✧</span><span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+          <div class="hero-frame"><img src="assets/photos/IMG_6166.JPG" alt="Clkarim and Zeynab together" fetchpriority="high"></div>
+          <div class="photo-caption"><strong>My favorite place</strong>is right here, in our story.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro-strip"><div class="wrap intro-inner">“Our story is my favorite story, and I never want it to end.” <span aria-hidden="true">♥</span></div></div>
+
+    <section class="section wrap" id="memories">
+      <div class="section-heading">
+        <span class="eyebrow">Little moments, kept close</span><h2>Our favorite kind of forever.</h2>
+        <p>These are your real photographs and video, kept just as they are. Add more memories from this device whenever you like.</p>
+        <div class="upload-zone">
+          <label class="upload-label" for="memory-upload">＋ Add photos or videos</label>
+          <input class="upload-input" id="memory-upload" type="file" accept="image/*,video/mp4,video/webm" multiple>
+          <span id="upload-status" class="memory-note" aria-live="polite">New memories stay in this browser.</span>
+        </div>
+      </div>
+      <div class="gallery-grid" id="gallery">
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="0" aria-label="View photo: Together, always"><img src="assets/photos/IMG_6166.JPG" alt="Clkarim and Zeynab standing close together" loading="lazy"></button><div class="memory-meta"><h3>Together, always</h3><span>Our favorite</span></div><p class="memory-note">A little snapshot of a very big love.</p></article>
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="1" aria-label="View photo: That lovely smile"><img src="assets/photos/IMG_5254.JPG" alt="Zeynab smiling gently" loading="lazy"></button><div class="memory-meta"><h3>That lovely smile</h3><span>A favorite moment</span></div><p class="memory-note">The kind of smile that makes a day softer.</p></article>
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="2" aria-label="View photo: A little mischief"><img src="assets/photos/IMG_5255.JPG" alt="Zeynab making a playful peace sign" loading="lazy"></button><div class="memory-meta"><h3>A little mischief</h3><span>Just being you</span></div><p class="memory-note">A laugh, a peace sign, and a moment to keep.</p></article>
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="3" aria-label="View photo: Sweet and silly"><img src="assets/photos/IMG_5256.JPG" alt="A playful upside-down portrait of Zeynab" loading="lazy"></button><div class="memory-meta"><h3>Sweet &amp; silly</h3><span>The little things</span></div><p class="memory-note">Because being goofy together is its own kind of magic.</p></article>
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="4" aria-label="View photo: A quiet little moment"><img src="assets/photos/IMG_5881.JPG" alt="A close-up portrait of Zeynab" loading="lazy"></button><div class="memory-meta"><h3>A quiet little moment</h3><span>Close to my heart</span></div><p class="memory-note">One of those pictures you just want to look at again.</p></article>
+        <article class="memory-card"><button class="memory-photo" type="button" data-index="5" aria-label="View photo: A bright little hello"><img src="assets/photos/IMG_E4040.JPG" alt="Zeynab smiling in a blue patterned hijab" loading="lazy"></button><div class="memory-meta"><h3>A bright little hello</h3><span>Beautiful you</span></div><p class="memory-note">A favorite face, in a favorite frame.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="favorites">
+      <div class="section-heading"><span class="eyebrow">Kept a little closer</span><h2>Our favorite memories.</h2><p>Tap the little heart on any photo to keep it here.</p></div>
+      <div class="gallery-grid" id="favorite-grid"></div>
+    </section>
+
+    <section class="film-section" id="film"><div class="wrap film-grid">
+      <div class="film-copy"><span class="eyebrow">Press play, come back</span><h2>A little moment,<br>kept forever.</h2><p>Some memories are even lovelier in motion. Settle in, press play, and let this one take you back.</p><div class="film-aside">“Distance, time, and everything in between — still, you feel like home.”</div></div>
+      <div class="film-frame"><video id="main-memory-video" controls playsinline preload="metadata" poster="assets/photos/IMG_6166.JPG" aria-label="A video memory of Clkarim and Zeynab"><source src="assets/video/our-memory.mp4" type="video/mp4">Your browser cannot play this video format.</video><div class="film-caption"><span>One of our little memories</span><a id="film-download" href="assets/video/our-memory.mp4" download>Open or download the clip ↓</a><label class="upload-label" for="replace-main-video">Replace video<input id="replace-main-video" class="upload-input" type="file" accept="video/mp4,video/webm"></label></div></div>
+    </div></section>
+
+    <section class="section wrap" id="timeline">
+      <div class="section-heading"><span class="eyebrow">Every chapter brought me here</span><h2>Our story, one moment at a time.</h2><p>Add your dates and details to make this timeline truly yours. Tap an event to open its story.</p>
+        <div class="upload-zone"><button class="small-btn" id="add-event" type="button">＋ Add a memory</button><button class="small-btn" id="edit-event" type="button">Edit selected memory</button></div>
+      </div>
+      <div class="timeline" id="timeline-list" aria-live="polite"></div>
+      <dialog id="event-dialog"><form method="dialog" id="event-form">
+        <h3 id="event-dialog-title">A moment in our story</h3><input type="hidden" id="event-id">
+        <label class="field-label" for="event-title">Memory</label><input class="field" id="event-title" maxlength="80" required placeholder="Our first conversation">
+        <div class="field-row"><div><label class="field-label" for="event-date">Date</label><input class="field" id="event-date" maxlength="40" placeholder="A date or a little note"></div><div><label class="field-label" for="event-photo">Photo (optional)</label><select class="field" id="event-photo"><option value="">No photo</option></select></div></div>
+        <label class="field-label" for="event-story">Your story</label><textarea id="event-story" maxlength="1500" placeholder="Write what you want to remember…"></textarea>
+        <div class="form-actions"><button class="small-btn" id="save-event" type="button">Save memory</button><button class="small-btn" id="delete-event" type="button">Delete</button><button class="small-btn" type="button" id="cancel-event">Cancel</button></div>
+      </form></dialog>
+    </section>
+
+    <section class="story-section wrap" id="letter">
+      <div class="story-grid">
+        <div class="story-title"><span class="eyebrow">A note from the heart</span><h2>For the one who makes ordinary feel extraordinary.</h2><p>An envelope, a few words, and all the love behind them.</p></div>
+        <div class="letter-card">
+          <div class="letter-mark" aria-hidden="true">✉</div>
+          <p class="letter-full" id="love-letter">My Dearest Zeynab,
+
+If I could travel through every moment of my life again, I would still search for you.
+
+If I could rewrite every chapter of my story, I would write your name in every single one.
+
+You are not just someone I love.
+You are the smile behind my happiness,
+The peace inside my heart,
+The beautiful thought that follows me everywhere.
+
+Even when miles separate our hands,
+Nothing can separate the love inside our hearts.
+
+I don't promise that every day will be perfect,
+But I promise to keep choosing you,
+To keep making memories with you,
+And to keep loving you in every tomorrow.
+
+Happy Anniversary, my beautiful girl.
+
+Forever yours,
+ClKarim ❤️</p>
+          <div class="reason-controls"><button class="button envelope-button" id="open-letter" type="button">Open your letter <span aria-hidden="true">♡</span></button><button class="small-btn" id="edit-love-letter" type="button">Edit your letter</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="distance">
+      <div class="section-heading center"><span class="eyebrow">Two hearts, one distance</span><h2>My heart knows where it belongs.</h2><p>Wherever we are, we keep finding our way toward each other.</p><button class="small-btn" id="edit-map-message" type="button">Personalize this message</button></div>
+      <div class="map-scene" aria-label="A symbolic world map connecting two hearts">
+        <svg class="world-map" viewBox="0 0 1000 480" role="img" aria-label="A quiet, stylized world map">
+          <path class="land" d="M75 100 110 67 172 62 208 78 244 73 270 97 257 121 229 125 218 150 193 159 181 188 160 194 147 222 119 212 104 184 82 174 72 146 55 130z"/>
+          <path class="land" d="m219 220 25 14 13 34-8 35 20 29-8 40-19 47-16-22-9-41-17-33 10-41-10-31z"/>
+          <path class="land" d="m406 111 26-21 45 4 25 18-13 22-34 7-25 20-30-13z"/>
+          <path class="land" d="m442 166 32-19 35 14 17 42-11 38 13 33-27 56-23 27-22-35 5-44-19-33 8-35-23-33z"/>
+          <path class="land" d="m491 108 31-23 44 2 17 17 36-8 48 10 29-10 42 17 37 2 26 24-23 24-39-5-23 23-37 5-21 29-30-8-18-29-24-11-18 17-28-14-36 14-29-7-8-29-28-8z"/>
+          <path class="land" d="m718 262 35-20 43 11 22 28-12 30-34 12-29-18-28-3z"/>
+          <path class="route" d="M180 199 C330 68 620 74 819 228"/>
+        </svg>
+        <span class="map-pin pin-left" aria-label="Clkarim's heart">♥</span><span class="map-pin pin-right" aria-label="Zeynab's heart">♥</span>
+        <span class="map-label label-left">Clkarim</span><span class="map-label label-right">Zeynab</span>
+      </div>
+      <p class="map-message">“Distance is only a number. My heart knows exactly where it belongs.”</p>
+      <p class="memory-note" id="map-distance" style="text-align:center">However many miles lie between us, my heart still knows the way home.</p>
+      <div class="reason-controls"><button class="small-btn" id="edit-distance" type="button">Add our distance (optional)</button></div>
+      <div class="reunion" id="reunion" aria-live="polite"><span>🧸</span><span>🧸</span></div>
+      <div class="reason-controls"><button class="button" id="bring-together" type="button">Bring us together ♥</button></div>
+    </section>
+
+    <section class="section wrap" id="reasons">
+      <div class="section-heading center"><span class="eyebrow">A hundred little truths</span><h2>100 reasons I love you.</h2><p>One for every time you make my world brighter. Change any reason to make this list your own.</p></div>
+      <div class="reason-wrap"><div class="reason-card" id="reason-card" aria-live="polite"></div><div class="reason-count" id="reason-count"></div>
+        <div class="reason-controls"><button class="small-btn" id="previous-reason" type="button">← Previous</button><button class="button" id="next-reason" type="button">Another reason ♥</button><button class="small-btn" id="edit-reason" type="button">Edit this reason</button></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="surprises">
+      <div class="section-heading center"><span class="eyebrow">For whenever you need one</span><h2>Little doors to a little more love.</h2><p>Open a gift, find a letter, or let a tiny game brighten your moment.</p></div>
+      <h3 style="color:var(--gold);font:italic 23px var(--serif)">A surprise, just for you</h3>
+      <div class="gift-grid">
+        <article class="gift-card" data-gift="promise"><button type="button" class="gift-open"><span class="gift-icon">🎁</span><h3>A little promise</h3><span>Tap to unwrap</span></button><div class="gift-reveal"><img src="assets/photos/IMG_5254.JPG" alt="A real favorite memory of Zeynab" loading="lazy"><p>I promise to keep choosing you, appreciating you, and making room for all the memories still waiting for us.</p></div><button class="small-btn gift-edit" type="button">Personalize this surprise</button></article>
+        <article class="gift-card" data-gift="reminder"><button type="button" class="gift-open"><span class="gift-icon">🎁</span><h3>A tiny reminder</h3><span>Tap to unwrap</span></button><div class="gift-reveal"><video class="shared-memory-video" controls playsinline preload="none" poster="assets/photos/IMG_6166.JPG" aria-label="A real video memory of Clkarim and Zeynab"><source src="assets/video/our-memory.mp4" type="video/mp4"></video><p>On your hardest day, remember: somewhere, someone is grateful for your smile and loves you exactly as you are.</p></div><button class="small-btn gift-edit" type="button">Personalize this surprise</button></article>
+        <article class="gift-card" data-gift="future"><button type="button" class="gift-open"><span class="gift-icon">🎁</span><h3>A future wish</h3><span>Tap to unwrap</span></button><div class="gift-reveal"><p>One day we'll look back at all these miles and smile, side by side, with a thousand stories of our own.</p></div><button class="small-btn gift-edit" type="button">Personalize this surprise</button></article>
+      </div>
+      <h3 style="margin-top:42px;color:var(--gold);font:italic 23px var(--serif)">Open when you…</h3>
+      <div class="letter-grid">
+        <article class="open-card"><button type="button" class="letter-open" data-key="miss"><span class="gift-icon">✉</span><h3>Miss me</h3></button><p class="letter-text" hidden>Close your eyes for a moment and imagine my hand holding yours. Miles can keep us apart for now, but they will never change how close you are to my heart. I miss you, too. ♥</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="lonely"><span class="gift-icon">✉</span><h3>Feel lonely</h3></button><p class="letter-text" hidden>You are not alone, my love. I am cheering for you, thinking of you, and carrying you with me in every ordinary moment. Let this little note be a hug until I can give you a real one.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="sad"><span class="gift-icon">✉</span><h3>Feel sad</h3></button><p class="letter-text" hidden>You don't have to turn a hard day into a happy one all at once. Just take a breath and be gentle with yourself. I love you on the bright days and on every cloudy one.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="sleep"><span class="gift-icon">✉</span><h3>Cannot sleep</h3></button><p class="letter-text" hidden>Let the day go softly. Imagine a quiet sky, a thousand stars, and me wishing you the sweetest rest. Sleep well, my beautiful girl. Tomorrow gets another chance.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="smile"><span class="gift-icon">✉</span><h3>Need a smile</h3></button><p class="letter-text" hidden>Emergency reminder: you are wonderful, your smile is unfairly lovely, and someone out there just smiled while writing this because he thought of you.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="happy"><span class="gift-icon">✉</span><h3>Feel happy</h3></button><p class="letter-text" hidden>I hope you let yourself enjoy every second of this happiness. You deserve all the little joys, all the laughter, and all the beautiful things coming your way. I love seeing you shine.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="memories"><span class="gift-icon">✉</span><h3>Miss our memories</h3></button><p class="letter-text" hidden>Our memories are little places we can visit whenever we want. Every laugh and every conversation is still ours to keep, and our story has so many more pages to fill.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="hug"><span class="gift-icon">✉</span><h3>Need a hug</h3></button><p class="letter-text" hidden>Imagine me wrapping you up in the biggest, safest hug and holding on until the world feels a little softer. Consider this your long-distance hug. I love you.</p></article>
+        <article class="open-card"><button type="button" class="letter-open" data-key="love"><span class="gift-icon">✉</span><h3>Wonder how much I love you</h3></button><p class="letter-text" hidden>More than fits into one message, more than can be measured in miles, and more than I could ever explain in a hundred reasons. Still, I'll spend forever trying.</p></article>
+      </div>
+      <div class="more-card">
+        <h3>Our little love games</h3>
+        <div class="games-grid">
+          <article class="game-card"><span class="dream-icon">♡</span><h3>Love quiz</h3><p id="quiz-question">What day is our anniversary?</p><div class="game-controls"><button class="small-btn quiz-answer" type="button" data-answer="December 21">December 21</button><button class="small-btn quiz-answer" type="button" data-answer="January 1">January 1</button></div><p class="game-result" id="quiz-result" aria-live="polite"></p></article>
+          <article class="game-card"><span class="dream-icon">✿</span><h3>How well do you know me?</h3><p>Who is my favorite person?</p><div class="game-controls"><button class="small-btn know-answer" type="button" data-correct="true">Zeynab</button><button class="small-btn know-answer" type="button">My alarm clock</button></div><p class="game-result" id="know-result" aria-live="polite"></p></article>
+          <article class="game-card"><span class="dream-icon">▧</span><h3>Memory matching</h3><p>Find both pairs from our real photos.</p><div class="matching-grid" id="matching-grid">
+            <button class="match-card" type="button" data-pair="smile" aria-label="Reveal a memory"><img src="assets/photos/IMG_5254.JPG" alt=""></button>
+            <button class="match-card" type="button" data-pair="playful" aria-label="Reveal a memory"><img src="assets/photos/IMG_5255.JPG" alt=""></button>
+            <button class="match-card" type="button" data-pair="smile" aria-label="Reveal a memory"><img src="assets/photos/IMG_5254.JPG" alt=""></button>
+            <button class="match-card" type="button" data-pair="playful" aria-label="Reveal a memory"><img src="assets/photos/IMG_5255.JPG" alt=""></button>
+          </div><p class="game-result" id="match-result" aria-live="polite"></p><div class="game-controls"><button class="small-btn" id="reset-matching" type="button">Play again</button></div></article>
+          <article class="game-card" id="guess-card"><span class="dream-icon">❧</span><h3>Guess our memory</h3><p>What is this playful moment?</p><img class="guess-photo" src="assets/photos/IMG_5255.JPG" alt="A softly blurred clue from one of our real photos"><div class="game-controls"><button class="small-btn guess-answer" type="button">A little mischief</button><button class="small-btn guess-answer" type="button">A quiet hello</button></div><p class="game-result" id="guess-result" aria-live="polite"></p></article>
+          <article class="game-card"><span class="dream-icon">✦</span><h3>Catch the hearts</h3><p>Catch as many as you can before they float away.</p><p class="game-result" id="score">Hearts caught: 0</p><div class="catch-area" id="catch-area" aria-label="Catch the falling hearts game"></div><div class="game-controls"><button class="small-btn" id="start-game" type="button">Start catching</button></div></article>
+          <article class="game-card"><span class="dream-icon">❧</span><h3>Spin a little love</h3><p>See what your heart gets today.</p><p class="game-result" id="wheel-result" aria-live="polite"></p><div class="game-controls"><button class="small-btn" id="spin-wheel" type="button">Spin the love wheel</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="little-things">
+      <div class="section-heading center"><span class="eyebrow">A button-sized bit of love</span><h2>Whenever you need me.</h2><p>Choose one. I made each of these just for you.</p></div>
+      <div class="interaction-row">
+        <button class="small-btn" id="kiss" type="button">Send me a kiss 💋</button><button class="small-btn" id="hug" type="button">Give me a hug 🫂</button>
+        <button class="small-btn" id="miss-me" type="button">I miss you</button><button class="small-btn" id="think-of-me" type="button">Think of me</button>
+        <button class="small-btn" id="grow-heart" type="button">A little more love ♥</button><button class="small-btn" id="secret" type="button" aria-label="A hidden surprise">♡</button>
+      </div>
+      <div class="more-card">
+        <div class="section-heading" style="margin-bottom:20px"><span class="eyebrow">Our love music</span><h2 style="font-size:35px">A little soundtrack.</h2><p>Add a song from this device. Music only plays when you press play.</p></div>
+        <div class="music-bar"><button class="icon-button" id="previous-track" type="button" aria-label="Previous track">‹</button><button class="icon-button" id="play-track" type="button" aria-label="Play or pause">▶</button><button class="icon-button" id="next-track" type="button" aria-label="Next track">›</button><span class="music-name" id="track-name">A song for us — add your favorite</span><span class="visualizer" id="music-visualizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><label class="upload-label" for="music-upload">Add songs</label><input class="upload-input" id="music-upload" type="file" accept="audio/*" multiple><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step=".05" value=".7"></div><audio id="audio-player" class="hidden-audio" preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="countdown" id="anniversary"><div class="wrap">
+      <span class="eyebrow">A day that's ours</span><h2>Counting down to December 21</h2>
+      <div class="countdown-grid" aria-live="polite"><div class="count-unit"><strong id="days">—</strong><span>Days</span></div><div class="count-unit"><strong id="hours">—</strong><span>Hours</span></div><div class="count-unit"><strong id="minutes">—</strong><span>Minutes</span></div><div class="count-unit"><strong id="seconds">—</strong><span>Seconds</span></div></div>
+      <p class="count-caption" id="count-caption">Another chapter in our favorite story.</p>
+      <div class="celebration" id="anniversary-celebration"><div class="cake" aria-hidden="true">🎂</div><p>Happy Anniversary, my beautiful girl. Today, we celebrate us—and every little moment that brought us here.</p><video class="shared-memory-video" controls playsinline preload="none" poster="assets/photos/IMG_6166.JPG" aria-label="Our anniversary video memory"><source src="assets/video/our-memory.mp4" type="video/mp4">Your browser cannot play this video.</video><a class="button button-quiet" href="#forever">Read your final letter ↓</a></div>
+    </div></section>
+
+    <section class="section wrap" id="dreams">
+      <div class="section-heading center"><span class="eyebrow">A thousand tomorrows</span><h2>One day, all these miles will become memories.</h2><p>Little dreams for the beautiful life still waiting for us.</p></div>
+      <div class="dream-grid">
+        <article class="dream-card"><span class="dream-icon">✈</span><h3>Travel together</h3><p>Find a new place and make it ours.</p></article><article class="dream-card"><span class="dream-icon">☼</span><h3>Watch sunsets</h3><p>No screens, no miles, just us and the sky.</p></article><article class="dream-card"><span class="dream-icon">♡</span><h3>Hold hands</h3><p>Finally close enough to say everything quietly.</p></article><article class="dream-card"><span class="dream-icon">▧</span><h3>Take pictures</h3><p>Fill our albums with days spent side by side.</p></article><article class="dream-card"><span class="dream-icon">✿</span><h3>Celebrate birthdays</h3><p>Be there for the candles, wishes, and cake.</p></article><article class="dream-card"><span class="dream-icon">∞</span><h3>Grow old together</h3><p>Keep choosing each other, in every tomorrow.</p></article>
+      </div>
+    </section>
+
+    <section class="finale" id="forever"><div class="wrap"><span class="final-heart" aria-hidden="true">♥</span><span class="eyebrow" style="justify-content:center">The last page, and the beginning</span><h2>Forever yours.</h2>
+      <p class="finale-copy">Out of all the people in this world, I am grateful that my heart found yours.
+
+I don't know what tomorrow holds, but I know who I want beside me.
+
+Thank you for being my happiness, my favorite person, and my beautiful story.
+
+If I had to choose again, I would choose you.
+
+Today, tomorrow, and in every lifetime.
+
+I LOVE YOU, ZEYNAB.</p><p class="final-sign">FOREVER YOURS,<br>CL KARIM <span aria-hidden="true">♥</span></p><button class="button" id="fireworks" type="button">Forever &amp; Always ✨</button>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>Clkarim <span>♥</span> Zeynab — December 21, forever &amp; always.</p></div></footer>
+  <dialog id="lightbox" aria-label="Photo and video viewer"><div class="lightbox-top"><p id="lightbox-caption"></p><div class="lightbox-controls"><button class="icon-button" id="previous-photo" type="button" aria-label="Previous memory">←</button><button class="icon-button" id="next-photo" type="button" aria-label="Next memory">→</button><button class="icon-button" id="close-lightbox" type="button" aria-label="Close viewer">×</button></div></div><div id="lightbox-media"></div></dialog>
+  <dialog id="text-editor-dialog" aria-labelledby="text-editor-title"><form method="dialog"><h3 id="text-editor-title">Edit your message</h3><label class="field-label" for="text-editor-value">Your words (put memory title, date, and description on separate lines)</label><textarea id="text-editor-value" maxlength="3000"></textarea><div class="form-actions"><button class="small-btn" id="save-text-editor" type="button">Save changes</button><button class="small-btn" id="cancel-text-editor" type="button">Cancel</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script>
+    (async () => {
+      "use strict";
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const gatePass = $("#gate-pass");
+      const gateEntered = sessionStorage.getItem("our-forever-gate") === "open";
+      if (gateEntered) gatePass.classList.add("is-open");
+      $("#gate-enter").addEventListener("click", () => {
+        gatePass.classList.add("is-open");
+        sessionStorage.setItem("our-forever-gate", "open");
+        document.querySelector(".brand").focus();
+      });
+      $("#lock-world").addEventListener("click", () => {
+        sessionStorage.removeItem("our-forever-gate");
+        gatePass.classList.remove("is-open");
+        $("#gate-enter").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      window.setTimeout(() => $("#page-loader").classList.add("loaded"), 650);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      for (let index=0; index<14; index++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = index % 2 ? "❧" : "✿";
+        petal.style.setProperty("--x", `${Math.random()*100}%`);
+        petal.style.setProperty("--size", `${10+Math.random()*10}px`);
+        petal.style.setProperty("--duration", `${18+Math.random()*18}s`);
+        petal.style.setProperty("--delay", `${Math.random()*20}s`);
+        petal.style.setProperty("--drift", `${(Math.random()-.5)*140}px`);
+        $("#petal-field").append(petal);
+      }
+      const toast = $("#toast");
+      let toastTimer;
+      function notify(message, sparkle = false) {
+        toast.textContent = message;
+        toast.hidden = false;
+        toast.classList.toggle("flash", sparkle);
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { toast.hidden = true; toast.classList.remove("flash"); }, 3400);
+      }
+      let saveEditedText;
+      function openTextEditor(title, value, save) {
+        $("#text-editor-title").textContent = title;
+        $("#text-editor-value").value = value;
+        saveEditedText = save;
+        $("#text-editor-dialog").showModal();
+        $("#text-editor-value").focus();
+      }
+      $("#cancel-text-editor").addEventListener("click", () => $("#text-editor-dialog").close());
+      $("#save-text-editor").addEventListener("click", async () => {
+        const value = $("#text-editor-value").value.trim();
+        if (!value) { $("#text-editor-value").focus(); return; }
+        const saved = await saveEditedText(value);
+        if (saved !== false) $("#text-editor-dialog").close();
+      });
+      $("#edit-map-message").addEventListener("click", async () => {
+        const element = $(".map-message");
+        const saved = await loadSetting("map-message", element.textContent.trim());
+        openTextEditor("Personalize the words on our map", saved, async (value) => {
+          if (!await saveSetting("map-message", value)) return false;
+          element.textContent = value;
+          return true;
+        });
+      });
+      $("#edit-distance").addEventListener("click", async () => {
+        const element = $("#map-distance");
+        const saved = await loadSetting("map-distance", element.textContent.trim());
+        openTextEditor("Add the miles—or words—that are ours", saved, async (value) => {
+          if (!await saveSetting("map-distance", value)) return false;
+          element.textContent = value;
+          return true;
+        });
+      });
+      (async () => {
+        const [message, distance] = await Promise.all([
+          loadSetting("map-message", null),
+          loadSetting("map-distance", null)
+        ]);
+        if (typeof message === "string" && message.trim()) $(".map-message").textContent = message;
+        if (typeof distance === "string" && distance.trim()) $("#map-distance").textContent = distance;
+      })();
+
+      const dbPromise = new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) { reject(new Error("This browser does not support private memory storage.")); return; }
+        const request = indexedDB.open("our-forever-story", 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("uploads")) db.createObjectStore("uploads", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("Could not open private memory storage."));
+      });
+      async function dbAction(store, mode, action) {
+        const db = await dbPromise;
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(store, mode);
+          const request = action(tx.objectStore(store));
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error("Could not save your changes."));
+          tx.onabort = () => reject(tx.error || new Error("The save was interrupted."));
+        });
+      }
+      async function loadSetting(key, fallback) {
+        try { const value = await dbAction("settings", "readonly", (store) => store.get(key)); return value ? value.value : fallback; }
+        catch (error) { notify(error.message); return fallback; }
+      }
+      async function saveSetting(key, value) {
+        try { await dbAction("settings", "readwrite", (store) => store.put({ key, value })); return true; }
+        catch (error) { notify(error.message); return false; }
+      }
+
+      const galleryMetadata = await loadSetting("gallery-metadata", {});
+      const savedFavorites = await loadSetting("favorite-memories", ["IMG_6166.JPG", "IMG_5255.JPG"]);
+      const favoriteKeys = new Set(Array.isArray(savedFavorites) ? savedFavorites : ["IMG_6166.JPG", "IMG_5255.JPG"]);
+      const memories = [];
+      const uploadedUrls = new Map();
+      const baseMemoryButtons = new Map();
+      $$(".memory-photo").forEach((button) => {
+        const image = $("img", button);
+        if (image) {
+          button.dataset.originalSrc = image.getAttribute("src");
+          const fileName = image.getAttribute("src").split("/").pop();
+          button.dataset.memoryFile = fileName;
+          button.dataset.memoryKey = fileName;
+          baseMemoryButtons.set(`replacement-${fileName}`, button);
+          const card = button.closest(".memory-card");
+          const title = $("h3", card);
+          const date = $(".memory-meta span", card);
+          const description = $(".memory-note", card);
+          const saved = galleryMetadata[fileName];
+          if (saved && typeof saved === "object") {
+            if (typeof saved.title === "string") title.textContent = saved.title;
+            if (typeof saved.date === "string") date.textContent = saved.date;
+            if (typeof saved.description === "string") description.textContent = saved.description;
+            button.setAttribute("aria-label", `View photo: ${title.textContent}`);
+          }
+          const actions = document.createElement("div");
+          actions.className = "memory-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "small-btn";
+          edit.textContent = "Edit details";
+          edit.addEventListener("click", () => {
+            openTextEditor("Edit this memory", `${title.textContent}\n${date.textContent}\n${description.textContent}`, async (value) => {
+              const lines = value.split("\n");
+              const updated = {
+                title: lines.shift().trim().slice(0, 100),
+                date: (lines.shift() || "").trim().slice(0, 60),
+                description: lines.join("\n").trim().slice(0, 500)
+              };
+              if (!updated.title) { notify("Give this memory a title."); return false; }
+              const nextMetadata = { ...galleryMetadata, [fileName]: updated };
+              if (!await saveSetting("gallery-metadata", nextMetadata)) return false;
+              Object.assign(galleryMetadata, nextMetadata);
+              title.textContent = updated.title;
+              date.textContent = updated.date;
+              description.textContent = updated.description;
+              button.setAttribute("aria-label", `View photo: ${updated.title}`);
+              syncMemories();
+              return true;
+            });
+          });
+          const replaceLabel = document.createElement("label");
+          replaceLabel.className = "upload-label";
+          replaceLabel.textContent = "Replace photo";
+          const replaceInput = document.createElement("input");
+          replaceInput.className = "upload-input";
+          replaceInput.type = "file";
+          replaceInput.accept = "image/*";
+          replaceInput.addEventListener("change", async (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !file.type.startsWith("image/")) return;
+            const id = `replacement-${fileName}`;
+            try {
+              const item = { id, kind:"replacement", name:file.name, blob:file, created:Date.now() };
+              await dbAction("uploads", "readwrite", (store) => store.put(item));
+              const prior = uploadedUrls.get(id);
+              if (prior) URL.revokeObjectURL(prior);
+              const url = URL.createObjectURL(file);
+              uploadedUrls.set(id, url);
+              button.dataset.memoryId = id;
+              button.dataset.memorySrc = url;
+              image.src = url;
+              syncMemories();
+              renderEvents();
+              notify("Your replacement photo is saved in this browser.");
+            } catch (error) { notify(error.message); }
+            event.target.value = "";
+          });
+          replaceLabel.append(replaceInput);
+          const favorite = document.createElement("button");
+          favorite.type = "button";
+          favorite.className = "small-btn favorite-toggle";
+          favorite.dataset.memoryKey = fileName;
+          favorite.textContent = "♡ Keep as a favorite";
+          actions.append(edit, replaceLabel, favorite);
+          card.append(actions);
+        }
+      });
+      function renderFavoriteGallery() {
+        const grid = $("#favorite-grid");
+        if (!grid) return;
+        grid.replaceChildren();
+        memories.forEach((memory, index) => {
+          if (!favoriteKeys.has(memory.key)) return;
+          const sourceButton = $$(".memory-photo", $("#gallery")).find((button) => button.dataset.memoryKey === memory.key);
+          if (!sourceButton) return;
+          const card = sourceButton.closest(".memory-card").cloneNode(true);
+          $$(".memory-actions", card).forEach((actions) => actions.remove());
+          const photoButton = $(".memory-photo", card);
+          photoButton.dataset.index = String(index);
+          const actions = document.createElement("div");
+          actions.className = "memory-actions";
+          const favorite = document.createElement("button");
+          favorite.type = "button";
+          favorite.className = "small-btn favorite-toggle is-favorite";
+          favorite.dataset.memoryKey = memory.key;
+          favorite.textContent = "♥ In our favorites";
+          actions.append(favorite);
+          card.append(actions);
+          grid.append(card);
+        });
+      }
+      function syncMemories() {
+        memories.length = 0;
+        $$(".memory-photo", $("#gallery")).forEach((button) => {
+          const media = $("img,video", button);
+          const src = button.dataset.memorySrc || (button.dataset.uploadId ? (media.currentSrc || media.getAttribute("src")) : button.dataset.originalSrc || media.getAttribute("src"));
+          memories.push({ src, id: button.dataset.uploadId || button.dataset.memoryId || "", key: button.dataset.memoryKey || button.dataset.uploadId || button.dataset.memoryId || src, alt: media.alt || "A memory together", title: button.getAttribute("aria-label").replace("View photo: ", ""), type: media.tagName });
+        });
+        $$(".memory-photo", $("#gallery")).forEach((button, index) => { button.dataset.index = String(index); });
+        $$(".favorite-toggle", $("#gallery")).forEach((button) => {
+          const isFavorite = favoriteKeys.has(button.dataset.memoryKey);
+          button.classList.toggle("is-favorite", isFavorite);
+          button.textContent = isFavorite ? "♥ In our favorites" : "♡ Keep as a favorite";
+        });
+        renderFavoriteGallery();
+      }
+      syncMemories();
+      const lightbox = $("#lightbox");
+      const lightboxMedia = $("#lightbox-media");
+      let activePhoto = 0;
+      function showPhoto(index) {
+        if (!memories.length) return;
+        activePhoto = (index + memories.length) % memories.length;
+        const photo = memories[activePhoto];
+        const media = document.createElement(photo.type === "VIDEO" ? "video" : "img");
+        media.className = "lightbox-image";
+        media.src = photo.src;
+        media.alt = photo.alt;
+        if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; media.preload = "metadata"; }
+        lightboxMedia.replaceChildren(media);
+        $("#lightbox-caption").textContent = photo.title;
+      }
+      document.addEventListener("click", (event) => {
+        const favorite = event.target.closest(".favorite-toggle");
+        if (favorite) {
+          const key = favorite.dataset.memoryKey;
+          if (favoriteKeys.has(key)) favoriteKeys.delete(key); else favoriteKeys.add(key);
+          saveSetting("favorite-memories", Array.from(favoriteKeys)).then((saved) => {
+            if (saved) {
+              syncMemories();
+              notify(favoriteKeys.has(key) ? "Saved to your favorite memories. ♥" : "Removed from your favorite memories.");
+            } else if (favoriteKeys.has(key)) favoriteKeys.delete(key);
+            else favoriteKeys.add(key);
+          });
+          return;
+        }
+        const button = event.target.closest(".memory-photo");
+        if (!button) return;
+        showPhoto(Number(button.dataset.index));
+        if (typeof lightbox.showModal === "function") lightbox.showModal();
+      });
+      $("#previous-photo").addEventListener("click", () => showPhoto(activePhoto - 1));
+      $("#next-photo").addEventListener("click", () => showPhoto(activePhoto + 1));
+      $("#close-lightbox").addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+      document.addEventListener("keydown", (event) => {
+        if (!lightbox.open) return;
+        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+        if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+      });
+
+      const points = [[8,18],[15,70],[22,38],[28,12],[34,84],[41,24],[47,68],[53,14],[59,88],[65,34],[71,72],[77,17],[83,53],[90,29],[94,78],[12,47],[38,51],[68,9]];
+      const universe = document.createElement("section");
+      universe.className = "universe-section wrap";
+      universe.id = "universe";
+      universe.innerHTML = '<div class="section-heading center"><span class="eyebrow">A sky full of reasons</span><h2>My love, written in the stars.</h2><p>Tap to open our little universe and see just how much you mean to me.</p></div><div class="universe-card" id="universe-card"><div class="universe-stars" id="universe-stars"></div><div class="universe-content"><p class="universe-prelude">Some feelings need the whole night sky.</p><p class="universe-message" id="universe-message" hidden>Zeynab, if every star were a reason I love you, the night would never have room for them all. I love your smile, your voice, the way even quiet conversations with you feel special, and how you make ordinary days brighter. Every memory we share is a little light I carry with me. No distance could change that. In every sky, in every lifetime, I would still look for you. You are my favorite person, my brightest star, and my always.<span class="universe-sign">All my love, Clkarim ♥</span></p><button class="button universe-toggle" id="universe-toggle" type="button" aria-expanded="false">Tap to open our universe ✨</button></div></div>';
+      $("#anniversary").before(universe);
+      const universeStars = $("#universe-stars", universe);
+      points.forEach(([x,y], index) => {
+        const star = document.createElement("span");
+        star.className = "universe-star";
+        star.textContent = index % 3 === 0 ? "✦" : "✧";
+        star.style.setProperty("--x", `${x}%`);
+        star.style.setProperty("--y", `${y}%`);
+        star.style.setProperty("--size", `${12 + index % 3 * 5}px`);
+        star.style.setProperty("--delay", `${index * 55}ms`);
+        universeStars.append(star);
+      });
+      $("#universe-toggle", universe).addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        const opening = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(opening));
+        $("#universe-card", universe).classList.toggle("is-open", opening);
+        $("#universe-message", universe).hidden = !opening;
+        button.textContent = opening ? "Close our universe" : "Tap to open our universe ✨";
+      });
+
+      const defaultEvents = [
+        { id:"met", title:"The day our story began", date:"The beginning", story:"I didn't know where our first hello would take us. I only know how grateful I am that it did.", photo:"" },
+        { id:"talk", title:"Our first conversation", date:"A first hello", story:"Somehow, one conversation became another, and then you became the person I want to tell everything to.", photo:"" },
+        { id:"favorite", title:"That playful little moment", date:"One that makes me smile", story:"Your peace sign, your playful side, and one more reason your smile is my favorite.", photo:"assets/photos/IMG_5255.JPG" },
+        { id:"always", title:"December 21 — our anniversary", date:"December 21", story:"Another chapter in our favorite story. Every year, I'm grateful that I get to call this day ours.", photo:"assets/photos/IMG_6166.JPG" },
+        { id:"future", title:"All the days still waiting for us", date:"Our next chapter", story:"More laughter, more memories, the places we'll go, and the beautiful future I imagine with you.", photo:"" }
+      ];
+      let events = await loadSetting("timeline", defaultEvents);
+      if (!Array.isArray(events)) events = defaultEvents;
+      else {
+        let migrated = false;
+        events = events.map((item) => {
+          const currentDefault = defaultEvents.find((entry) => entry.id === item.id);
+          const containsStarterText = typeof item.story === "string" &&
+            (item.story.includes("Add the date") || item.story.includes("Edit this memory") || item.story.includes("Add your own story"));
+          if (currentDefault && containsStarterText) { migrated = true; return currentDefault; }
+          return item;
+        });
+        if (migrated) await saveSetting("timeline", events);
+      }
+      let selectedEventId = null;
+      const timelineList = $("#timeline-list");
+      function renderEvents() {
+        timelineList.replaceChildren();
+        events.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "timeline-item";
+          const button = document.createElement("button");
+          button.type = "button";
+          const date = document.createElement("span"); date.className = "timeline-date"; date.textContent = item.date || "A favorite day";
+          const title = document.createElement("span"); title.className = "timeline-title"; title.textContent = item.title;
+          const story = document.createElement("span"); story.className = "timeline-story"; story.textContent = item.story || "";
+          button.append(date, title, story);
+          button.addEventListener("click", () => { article.classList.toggle("expanded"); selectedEventId = item.id; });
+          article.append(button);
+          const photoSource = item.photo && item.photo.startsWith("upload:") ? uploadedUrls.get(item.photo.slice(7)) : item.photo;
+          if (photoSource) {
+            const image = document.createElement("img");
+            image.src = photoSource; image.alt = ""; image.loading = "lazy";
+            image.style.cssText = "width:min(180px,55%);margin:10px 0 0 36px;border-radius:8px";
+            article.append(image);
+          }
+          timelineList.append(article);
+        });
+      }
+      function openEvent(item) {
+        $("#event-id").value = item ? item.id : "";
+        $("#event-dialog-title").textContent = item ? "Edit this memory" : "A moment in our story";
+        $("#event-title").value = item ? item.title : "";
+        $("#event-date").value = item ? item.date : "";
+        $("#event-story").value = item ? item.story : "";
+        const photoSelect = $("#event-photo");
+        photoSelect.replaceChildren(new Option("No photo", ""));
+        memories.forEach((memory) => { if (memory.type === "IMG") photoSelect.add(new Option(memory.title, memory.id ? `upload:${memory.id}` : memory.src)); });
+        photoSelect.value = item ? item.photo || "" : "";
+        $("#delete-event").hidden = !item;
+        $("#event-dialog").showModal();
+      }
+      $("#add-event").addEventListener("click", () => openEvent(null));
+      $("#edit-event").addEventListener("click", () => {
+        const item = events.find((entry) => entry.id === selectedEventId);
+        if (!item) { notify("Tap a timeline moment first, then you can edit it."); return; }
+        openEvent(item);
+      });
+      $("#cancel-event").addEventListener("click", () => $("#event-dialog").close());
+      $("#save-event").addEventListener("click", async () => {
+        const title = $("#event-title").value.trim();
+        if (!title) { $("#event-title").focus(); return; }
+        const id = $("#event-id").value || `memory-${Date.now()}`;
+        const item = { id, title, date: $("#event-date").value.trim(), story: $("#event-story").value.trim(), photo: $("#event-photo").value };
+        const index = events.findIndex((entry) => entry.id === id);
+        if (index >= 0) events[index] = item; else events.push(item);
+        if (await saveSetting("timeline", events)) { renderEvents(); selectedEventId = id; $("#event-dialog").close(); }
+      });
+      $("#delete-event").addEventListener("click", async () => {
+        const id = $("#event-id").value;
+        events = events.filter((item) => item.id !== id);
+        if (await saveSetting("timeline", events)) { renderEvents(); selectedEventId = null; $("#event-dialog").close(); }
+      });
+      renderEvents();
+
+      const reasons = [
+        "I love your beautiful smile.","I love the way you make me happy.","I love talking to you.","I love your kindness.","I love the way you make ordinary moments special.",
+        "I love being able to call you mine.","I love the future I imagine with you.","I love how your smile brightens my day.","I love how easy it is to be myself with you.","I love the warmth you bring into my life.",
+        "I love your gentle heart.","I love the way you listen.","I love the sound of your voice.","I love how you can make me laugh.","I love every little moment we share.",
+        "I love that you are my favorite person.","I love how you make distance feel smaller.","I love how you stay close to my heart.","I love your playful side.","I love the memories we are making.",
+        "I love how even a small message from you means so much.","I love your beautiful spirit.","I love how you make a normal day feel special.","I love your thoughtful ways.","I love how much joy you bring me.",
+        "I love that I can tell you what's on my mind.","I love your patience.","I love your courage.","I love the way you care about people.","I love how you make me want to be better.",
+        "I love that no conversation with you feels ordinary.","I love how you can make me feel at home from far away.","I love your sweet little surprises.","I love the way you see the world.","I love how you remember the little things.",
+        "I love your sense of humor.","I love every picture that reminds me of you.","I love how you make my heart feel calm.","I love the way you brighten a quiet moment.","I love that we have our own story.",
+        "I love the sound of your laughter.","I love how you make me feel understood.","I love that I get to cheer you on.","I love the little things that make you, you.","I love how one thought of you can change my whole day.",
+        "I love how much I look forward to talking to you.","I love how special your heart is.","I love every chance to make you smile.","I love that our best memories are still ahead.","I love how much you mean to me.",
+        "I love your honesty.","I love the care you put into the people you love.","I love the way you keep going, even on hard days.","I love your lovely, one-of-a-kind heart.","I love how you make me feel lucky.",
+        "I love how being with you makes time fly.","I love how hearing from you feels like a little gift.","I love your thoughtful words.","I love how you bring sweetness into my life.","I love that I can miss you and feel grateful for you at the same time.",
+        "I love our late conversations.","I love the little details in your photos.","I love how you make me feel hopeful.","I love your lovely way of making things feel okay.","I love the trust we share.",
+        "I love that I want to tell you everything.","I love the gentleness in your heart.","I love having someone as wonderful as you in my life.","I love how much I admire you.","I love your beautiful way of caring.",
+        "I love the way you make me feel seen.","I love that we can make memories even from far away.","I love how your happiness matters to me.","I love how a simple hello from you feels special.","I love the joy in the little things we share.",
+        "I love thinking about the places we will go together.","I love imagining our future adventures.","I love the comfort of knowing you are in my life.","I love every version of you.","I love how proud I am of you.",
+        "I love how you turn an ordinary conversation into my favorite part of the day.","I love that your happiness makes me happy.","I love the way you make me smile at my phone.","I love how thoughtful you are.","I love that your heart feels like home.",
+        "I love our little jokes.","I love all the moments that belong just to us.","I love the person you are becoming.","I love how you inspire me to dream.","I love the lovely memories still waiting for us.",
+        "I love how no distance could change what you mean to me.","I love that I get to choose you, every day.","I love the way my heart finds its way back to you.","I love that my favorite story is ours.","I love you simply because you are you.",
+        "I love all the little ways you make life more beautiful.","I love having you to look forward to.","I love that the world feels brighter with you in it.","I love the way we keep choosing each other.","I love you today, tomorrow, and in every lifetime."
+      ];
+      let reasonIndex = 0;
+      async function loadReasons() {
+        const saved = await loadSetting("reasons", null);
+        if (Array.isArray(saved) && saved.length === 100 && saved.every((item) => typeof item === "string")) reasons.splice(0, 100, ...saved);
+        renderReason();
+      }
+      function renderReason() { $("#reason-card").textContent = reasons[reasonIndex]; $("#reason-count").textContent = `REASON ${reasonIndex + 1} OF 100`; }
+      $("#next-reason").addEventListener("click", () => { reasonIndex = (reasonIndex + 1) % reasons.length; renderReason(); });
+      $("#previous-reason").addEventListener("click", () => { reasonIndex = (reasonIndex + reasons.length - 1) % reasons.length; renderReason(); });
+      $("#edit-reason").addEventListener("click", async () => {
+        openTextEditor(`Make reason ${reasonIndex + 1} your own`, reasons[reasonIndex], async (updated) => {
+          reasons[reasonIndex] = updated.slice(0, 240);
+          if (await saveSetting("reasons", reasons)) { renderReason(); return true; }
+          return false;
+        });
+      });
+      loadReasons();
+
+      $$(".gift-open").forEach((button) => button.addEventListener("click", () => {
+        const card = button.closest(".gift-card");
+        card.classList.toggle("open");
+        if (card.classList.contains("open")) { notify("A little love, just for you ♥", true); burstHearts(16); }
+      }));
+      const defaultSurprises = {};
+      $$(".gift-card").forEach((card) => {
+        const key = card.dataset.gift;
+        const message = $(".gift-reveal p", card);
+        if (!message) return;
+        defaultSurprises[key] = message.textContent.trim();
+        card.querySelector(".gift-edit").addEventListener("click", async () => {
+          const surprises = await loadSetting("surprises", defaultSurprises);
+          openTextEditor(`Personalize ${card.querySelector("h3").textContent}`, surprises[key] || defaultSurprises[key], async (changed) => {
+            if (!await saveSetting("surprises", { ...surprises, [key]: changed })) return false;
+            message.textContent = changed;
+            card.classList.add("open");
+            return true;
+          });
+        });
+      });
+      (async () => {
+        const saved = await loadSetting("surprises", null);
+        if (saved && typeof saved === "object") $$(".gift-card").forEach((card) => {
+          const key = card.dataset.gift;
+          const message = $(".gift-reveal p", card);
+          if (message && typeof saved[key] === "string") message.textContent = saved[key];
+        });
+      })();
+      const defaultLetters = {};
+      $$(".letter-open").forEach((button) => {
+        const text = $(".letter-text", button.closest(".open-card"));
+        defaultLetters[button.dataset.key] = text.textContent.trim();
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "small-btn";
+        edit.textContent = "Edit letter";
+        edit.style.marginTop = "10px";
+        button.closest(".open-card").append(edit);
+        button.addEventListener("click", async () => {
+          const letters = await loadSetting("letters", defaultLetters);
+          const opening = text.hidden;
+          text.textContent = letters[button.dataset.key] || defaultLetters[button.dataset.key];
+          text.hidden = !opening;
+          if (opening) notify(text.textContent);
+        });
+        edit.addEventListener("click", async () => {
+          const letters = await loadSetting("letters", defaultLetters);
+          const label = button.querySelector("h3").textContent;
+          openTextEditor(`Edit your “${label}” letter`, letters[button.dataset.key], async (changed) => {
+            if (!await saveSetting("letters", { ...letters, [button.dataset.key]: changed })) return false;
+            text.textContent = changed;
+            text.hidden = false;
+            return true;
+          });
+        });
+      });
+      $("#open-letter").addEventListener("click", (event) => {
+        const letter = $("#love-letter");
+        const openButton = event.currentTarget;
+        const opening = !letter.classList.contains("open");
+        letter.classList.toggle("open", opening);
+        openButton.textContent = opening ? "Fold your letter" : "Open your letter ♡";
+        window.clearInterval(typingTimer);
+        if (opening) {
+          letter.textContent = "";
+          openButton.disabled = true;
+          letter.scrollIntoView({ behavior:"smooth", block:"center" });
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            letter.textContent = fullLetter;
+            openButton.disabled = false;
+            return;
+          }
+          let index = 0;
+          typingTimer = window.setInterval(() => {
+            letter.textContent += fullLetter.charAt(index);
+            index++;
+            if (index >= fullLetter.length) {
+              window.clearInterval(typingTimer);
+              openButton.disabled = false;
+            }
+          }, 12);
+        } else {
+          letter.textContent = fullLetter;
+          event.currentTarget.disabled = false;
+        }
+      });
+      let fullLetter = $("#love-letter").textContent;
+      let typingTimer;
+      $("#edit-love-letter").addEventListener("click", async () => {
+        const saved = await loadSetting("love-letter", fullLetter);
+        openTextEditor("Edit your love letter", saved, async (changed) => {
+          if (!await saveSetting("love-letter", changed)) return false;
+          fullLetter = changed;
+          $("#love-letter").textContent = fullLetter;
+          return true;
+        });
+      });
+      (async () => {
+        const saved = await loadSetting("love-letter", null);
+        if (typeof saved === "string" && saved.trim()) { fullLetter = saved; $("#love-letter").textContent = saved; }
+      })();
+
+      let reunionTimer;
+      $("#bring-together").addEventListener("click", () => {
+        const scene = $("#reunion");
+        scene.className = "reunion run";
+        window.clearTimeout(reunionTimer);
+        reunionTimer = window.setTimeout(() => {
+          scene.classList.add("hug");
+          burstHearts(35);
+          notify("One day, no miles between us. Until then, you have all my heart. ♥", true);
+        }, 950);
+      });
+      function burstHearts(count) {
+        for (let i=0;i<count;i++) {
+          const heart = document.createElement("span");
+          heart.className = "firework";
+          heart.textContent = i % 4 === 0 ? "✦" : "♥";
+          heart.style.left = `${42 + Math.random()*16}%`;
+          heart.style.top = `${42 + Math.random()*16}%`;
+          heart.style.color = i%2 ? "#e49aa4" : "#d3ae7a";
+          heart.style.setProperty("--dx", `${(Math.random()-.5)*420}px`);
+          heart.style.setProperty("--dy", `${(Math.random()-.5)*380}px`);
+          document.body.append(heart);
+          window.setTimeout(() => heart.remove(), 1150);
+        }
+      }
+
+      const quizResult = $("#quiz-result");
+      $$(".quiz-answer").forEach((button) => button.addEventListener("click", () => {
+        quizResult.textContent = button.dataset.answer === "December 21" ? "That's right — our day, our story. ♥" : "Not quite. Hint: it's December 21. Try again, my love. ✨";
+      }));
+      $$(".know-answer").forEach((button) => button.addEventListener("click", () => {
+        $("#know-result").textContent = button.dataset.correct ? "You know me so well. My favorite person is you. ♥" : "Not even close, my love. Try again. 😊";
+      }));
+      $$(".guess-answer").forEach((button) => button.addEventListener("click", () => {
+        const correct = button.textContent === "A little mischief";
+        $("#guess-card").classList.toggle("revealed", correct);
+        $("#guess-result").textContent = correct ? "You got it — that playful peace-sign moment. ♥" : "One more guess, sweetheart. ✨";
+      }));
+      const matchGrid = $("#matching-grid");
+      let openMatches = [];
+      let matchedPairs = 0;
+      let matchLocked = false;
+      matchGrid.addEventListener("click", (event) => {
+        const card = event.target.closest(".match-card");
+        if (!card || matchLocked || card.classList.contains("is-matched") || card.classList.contains("is-flipped")) return;
+        card.classList.add("is-flipped");
+        openMatches.push(card);
+        if (openMatches.length !== 2) return;
+        if (openMatches[0].dataset.pair === openMatches[1].dataset.pair) {
+          openMatches.forEach((match) => match.classList.add("is-matched"));
+          matchedPairs++;
+          $("#match-result").textContent = matchedPairs === 2 ? "Every match is a little memory of us. ♥" : "A match! Find one more pair.";
+          openMatches = [];
+        } else {
+          matchLocked = true;
+          window.setTimeout(() => {
+            openMatches.forEach((match) => match.classList.remove("is-flipped"));
+            openMatches = [];
+            matchLocked = false;
+          }, 750);
+        }
+      });
+      $("#reset-matching").addEventListener("click", () => {
+        matchLocked = false;
+        matchedPairs = 0;
+        openMatches = [];
+        $$(".match-card", matchGrid).forEach((card) => card.classList.remove("is-flipped", "is-matched"));
+        $("#match-result").textContent = "";
+      });
+      let heartsCaught = 0;
+      let gameTimer;
+      $("#start-game").addEventListener("click", () => {
+        const area = $("#catch-area");
+        area.replaceChildren();
+        heartsCaught = 0;
+        $("#score").textContent = "Hearts caught: 0";
+        window.clearInterval(gameTimer);
+        const spawn = () => {
+          const heart = document.createElement("button");
+          heart.type = "button"; heart.className = "catch-heart"; heart.textContent = "♥";
+          heart.style.left = `${Math.random()*88}%`;
+          heart.addEventListener("click", () => { heartsCaught++; $("#score").textContent = `Hearts caught: ${heartsCaught}`; heart.remove(); });
+          area.append(heart);
+          window.setTimeout(() => heart.remove(), 3300);
+        };
+        spawn(); gameTimer = window.setInterval(spawn, 650);
+        window.setTimeout(() => { window.clearInterval(gameTimer); notify(`You caught ${heartsCaught} hearts! Every one was yours. ♥`); }, 12000);
+      });
+      const wheelLines = ["One extra-long hug is waiting for you.","A favorite memory, just for a moment.","A kiss sent across every mile.","A reminder: you are so loved.","A new dream for our future together.","One more reason to smile today."];
+      $("#spin-wheel").addEventListener("click", () => { $("#wheel-result").textContent = wheelLines[Math.floor(Math.random()*wheelLines.length)]; });
+
+      const messages = ["I hope you know how loved you are, Zeynab. ♥","If I could, I'd be there to make you smile right now.","A little reminder: you are my favorite person.","No matter the miles, you're always close to my heart.","Thinking of you is still my favorite habit.","I would choose you again, every time."];
+      $("#kiss").addEventListener("click", () => { notify("One kiss, delivered across every mile. 💋", true); burstHearts(12); });
+      $("#hug").addEventListener("click", () => { $("#reunion").className = "reunion run hug"; notify("A very big, very real-in-my-heart hug for you. 🫂", true); });
+      $("#miss-me").addEventListener("click", () => notify("I miss you, too. And I can't wait for all the memories still waiting for us. ♥"));
+      $("#think-of-me").addEventListener("click", () => notify(messages[Math.floor(Math.random()*messages.length)]));
+      let heartClicks = 0;
+      $("#grow-heart").addEventListener("click", (event) => { heartClicks++; event.currentTarget.textContent = `♥ ${heartClicks}`; event.currentTarget.style.transform = `scale(${Math.min(1 + heartClicks*.035, 1.55)})`; notify("My love for you just got a little bigger. ♥"); });
+      $("#secret").addEventListener("click", () => { notify("Psst… if I could, I'd choose you all over again. Always. ♥", true); burstHearts(30); });
+      $("#fireworks").addEventListener("click", () => { burstHearts(70); notify("Forever & Always, my beautiful Zeynab. ♥", true); });
+
+      const audio = $("#audio-player");
+      let tracks = [];
+      let trackIndex = 0;
+      let currentUrl = "";
+      $("#replace-main-video").addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file || !["video/mp4","video/webm"].includes(file.type)) { notify("Choose an MP4 or WebM video."); return; }
+        try {
+          const item = { id:"film-replacement", kind:"film-replacement", name:file.name, blob:file, created:Date.now() };
+          await dbAction("uploads","readwrite",(store) => store.put(item));
+          const oldUrl = uploadedUrls.get(item.id);
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          const url = URL.createObjectURL(file);
+          uploadedUrls.set(item.id, url);
+          $$(".shared-memory-video").forEach((video) => { video.src = url; video.load(); });
+          $("#main-memory-video").src = url;
+          $("#main-memory-video").load();
+          $("#film-download").href = url;
+          notify("Your replacement video is saved in this browser.");
+        } catch (error) { notify(error.message); }
+        event.target.value = "";
+      });
+      $("#music-upload").addEventListener("change", async (event) => {
+        const selected = Array.from(event.target.files || []).filter((file) => file.type.startsWith("audio/"));
+        if (!selected.length) { notify("Choose an audio file to add a song."); return; }
+        try {
+          for (const file of selected) {
+            const track = { id:`audio-${Date.now()}-${Math.random()}`, kind:"audio", name:file.name, blob:file, created:Date.now() };
+            await dbAction("uploads","readwrite",(store) => store.put(track));
+            tracks.push(track);
+          }
+          trackIndex = tracks.length - selected.length;
+          loadTrack();
+        } catch (error) { notify(error.message); }
+        event.target.value = "";
+      });
+      function loadTrack(play = false) {
+        if (!tracks.length) return;
+        if (currentUrl) URL.revokeObjectURL(currentUrl);
+        currentUrl = URL.createObjectURL(tracks[trackIndex]);
+        audio.src = currentUrl;
+        $("#track-name").textContent = tracks[trackIndex].name;
+        $("#play-track").textContent = play ? "Ⅱ" : "▶";
+        if (play) audio.play().catch(() => notify("Your browser couldn't play that file. Try another song."));
+      }
+      $("#play-track").addEventListener("click", () => {
+        if (!tracks.length) { notify("Add a favorite song from this device first."); return; }
+        if (audio.paused) { audio.play().then(() => { $("#play-track").textContent = "Ⅱ"; }).catch(() => notify("Your browser couldn't play that file.")); }
+        else { audio.pause(); $("#play-track").textContent = "▶"; }
+      });
+      function changeTrack(direction) { if (!tracks.length) { notify("Add a favorite song from this device first."); return; } trackIndex = (trackIndex + direction + tracks.length) % tracks.length; loadTrack(true); }
+      $("#next-track").addEventListener("click", () => changeTrack(1));
+      $("#previous-track").addEventListener("click", () => changeTrack(-1));
+      audio.addEventListener("ended", () => changeTrack(1));
+      audio.addEventListener("play", () => $("#music-visualizer").classList.add("playing"));
+      audio.addEventListener("pause", () => $("#music-visualizer").classList.remove("playing"));
+      $("#volume").addEventListener("input", (event) => { audio.volume = Number(event.target.value); });
+      audio.volume = .7;
+
+      async function renderUploads() {
+        try {
+          const uploads = await dbAction("uploads", "readonly", (store) => store.getAll());
+          uploads.sort((a,b) => a.created - b.created);
+          uploads.filter((item) => item.kind === "replacement" && item.blob instanceof Blob).forEach((item) => {
+            const button = baseMemoryButtons.get(item.id);
+            if (!button) return;
+            const url = URL.createObjectURL(item.blob);
+            uploadedUrls.set(item.id, url);
+            const image = $("img", button);
+            image.src = url;
+            button.dataset.memoryId = item.id;
+            button.dataset.memorySrc = url;
+          });
+          const savedVideo = uploads.find((item) => item.kind === "film-replacement" && item.blob instanceof Blob);
+          if (savedVideo) {
+            const url = URL.createObjectURL(savedVideo.blob);
+            uploadedUrls.set(savedVideo.id, url);
+            $$(".shared-memory-video").forEach((video) => { video.src = url; video.load(); });
+            $("#main-memory-video").src = url;
+            $("#main-memory-video").load();
+            $("#film-download").href = url;
+          }
+          uploads.filter((item) => (!item.kind || item.kind === "memory") && item.blob && (item.blob.type.startsWith("image/") || item.blob.type.startsWith("video/"))).forEach((item) => addUploadedMemory(item));
+          tracks = uploads.filter((item) => item.kind === "audio" && item.blob instanceof Blob);
+          if (tracks.length) { trackIndex = 0; loadTrack(); }
+          syncMemories();
+          renderEvents();
+        } catch (error) { notify(error.message); }
+      }
+      function addUploadedMemory(item) {
+        const url = URL.createObjectURL(item.blob);
+        const card = document.createElement("article"); card.className = "memory-card";
+        const button = document.createElement("button"); button.type = "button"; button.className = "memory-photo";
+        button.setAttribute("aria-label", `View photo: ${item.caption || item.name}`);
+        button.dataset.uploadId = item.id;
+        button.dataset.memoryKey = item.id;
+        const media = document.createElement(item.blob.type.startsWith("video/") ? "video" : "img");
+        media.src = url; media.alt = item.caption || "A memory together"; media.loading = "lazy";
+        if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; media.preload = "metadata"; }
+        button.append(media);
+        uploadedUrls.set(item.id, url);
+        const meta = document.createElement("div"); meta.className = "memory-meta";
+        const title = document.createElement("h3"); title.textContent = item.caption || item.name;
+        const label = document.createElement("span"); label.textContent = "A memory to keep";
+        meta.append(title,label);
+        const note = document.createElement("p"); note.className = "memory-note"; note.textContent = item.date || "Added just for us.";
+        const remove = document.createElement("button");
+        remove.type = "button"; remove.className = "small-btn"; remove.textContent = "Remove this upload";
+        remove.addEventListener("click", async () => {
+          try {
+            await dbAction("uploads","readwrite",(store) => store.delete(item.id));
+            const media = $("img,video", button);
+            URL.revokeObjectURL(media.src);
+            uploadedUrls.delete(item.id);
+            card.remove();
+            syncMemories();
+            renderEvents();
+            notify("This uploaded memory was removed from this browser.");
+          } catch (error) { notify(error.message); }
+        });
+        const favorite = document.createElement("button");
+        favorite.type = "button"; favorite.className = "small-btn favorite-toggle"; favorite.dataset.memoryKey = item.id;
+        favorite.textContent = "♡ Keep as a favorite";
+        const editCaption = document.createElement("button");
+        editCaption.type = "button"; editCaption.className = "small-btn"; editCaption.textContent = "Edit caption";
+        editCaption.addEventListener("click", () => openTextEditor("Edit this memory caption", item.caption || item.name, async (caption) => {
+          const updated = { ...item, caption };
+          try { await dbAction("uploads","readwrite",(store) => store.put(updated)); }
+          catch (error) { notify(error.message); return false; }
+          item.caption = caption;
+          title.textContent = caption;
+          button.setAttribute("aria-label", `View photo: ${caption}`);
+          return true;
+        }));
+        const actions = document.createElement("div"); actions.className = "memory-actions";
+        actions.append(editCaption, favorite, remove);
+        card.append(button,meta,note,actions); $("#gallery").append(card);
+        syncMemories();
+      }
+      $("#memory-upload").addEventListener("change", async (event) => {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+        const status = $("#upload-status");
+        status.textContent = "Saving your memories…";
+        let saved = 0;
+        try {
+          for (const file of files) {
+            if (!(file.type.startsWith("image/") || ["video/mp4","video/webm"].includes(file.type))) continue;
+            const item = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, kind:"memory", name:file.name, caption:file.name.replace(/\.[^.]+$/, ""), date:new Date().toLocaleDateString(), blob:file, created:Date.now()+saved };
+            await dbAction("uploads","readwrite",(store) => store.put(item));
+            addUploadedMemory(item); saved++;
+          }
+          status.textContent = saved ? `${saved} ${saved===1?"memory":"memories"} saved privately in this browser.` : "No supported images or videos were selected.";
+        } catch (error) { status.textContent = "Your upload could not be saved."; notify(error.message); }
+        event.target.value = "";
+      });
+      renderUploads();
+
+      function updateCountdown() {
+        const now = new Date();
+        let anniversary = new Date(now.getFullYear(),11,21);
+        const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+        if (today.getTime() > anniversary.getTime()) anniversary = new Date(now.getFullYear()+1,11,21);
+        if (today.getTime() === anniversary.getTime()) {
+          $("#count-caption").textContent = "🎂 Happy Anniversary, my beautiful girl. Today is ours. ♥";
+          $("#days").textContent = "00"; $("#hours").textContent = "00"; $("#minutes").textContent = "00"; $("#seconds").textContent = "00";
+          $("#anniversary").style.background = "linear-gradient(110deg,#5b2438,#783449,#4b2030)";
+          $("#anniversary").classList.add("anniversary");
+          document.body.classList.add("anniversary-mode");
+          if (!anniversaryCelebrated) { anniversaryCelebrated = true; burstHearts(80); }
+          return;
+        }
+        const remaining = Math.max(0,anniversary.getTime()-now.getTime());
+        const seconds = Math.floor(remaining/1000);
+        $("#days").textContent = Math.floor(seconds/86400);
+        $("#hours").textContent = String(Math.floor((seconds%86400)/3600)).padStart(2,"0");
+        $("#minutes").textContent = String(Math.floor((seconds%3600)/60)).padStart(2,"0");
+        $("#seconds").textContent = String(seconds%60).padStart(2,"0");
+      }
+      let anniversaryCelebrated = false;
+      updateCountdown();
+      window.setInterval(updateCountdown,1000);
+    })();
+  </script>
+</body>
+</html>
